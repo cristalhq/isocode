@@ -11,12 +11,13 @@ type Code uint16
 
 // Info is the metadata for a country or territory.
 type Info struct {
-	Code    Code
-	Alpha2  string
-	Alpha3  string
-	Numeric string // Three digits, including leading zeros.
-	Name    string
-	Flag    string // Emoji symbol.
+	Code        Code
+	Alpha2      string
+	Alpha3      string
+	Numeric     string // Three digits, including leading zeros.
+	Name        string
+	Flag        string // Emoji symbol.
+	CallingCode string
 }
 
 var (
@@ -90,6 +91,10 @@ func (c Code) Flag() string { return table[c].Flag }
 
 // Int returns the underlying numeric value.
 func (c Code) Int() int { return int(c) }
+
+// CallingCode returns the default E.164 country calling code with a leading '+'.
+// It returns an empty string if no calling code is available for c.
+func (c Code) CallingCode() string { return table[c].CallingCode }
 
 func (c Code) MarshalText() ([]byte, error) {
 	s := c.Alpha2()
