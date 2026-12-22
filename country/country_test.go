@@ -56,6 +56,10 @@ func TestParseAndJSON(t *testing.T) {
 		t.Fatalf("unexpected Ukraine metadata")
 	}
 
+	if pref := code.CallingCode(); pref != "+380" {
+		t.Fatalf("unexpected Ukraine calling code: %s", pref)
+	}
+
 	err = json.Unmarshal([]byte(`"ZZ"`), &code)
 	if !errors.Is(err, country.ErrUnknownCode) || code != country.UA {
 		t.Fatalf("decode invalid code: %q, %v", code, err)
